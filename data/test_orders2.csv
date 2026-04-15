@@ -1,0 +1,4 @@
+﻿order_id,customer_id,order_date,category,amount,city
+1,101,4/1/2026,Electronics,250,New York
+2,102,4/2/2026,Clothing,80,Boston
+3,103,4/3/2026,Books,40,Chicago
