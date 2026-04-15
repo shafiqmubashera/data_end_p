@@ -1,6 +1,5 @@
 import os
 import sys
-from pyspark.sql.functions import to_date
 from pyspark.sql import SparkSession
 
 
@@ -11,6 +10,7 @@ spark = SparkSession.builder \
     .appName("CleanOutputApp") \
     .master("local[*]") \
     .getOrCreate()
+from pyspark.sql.functions import to_date,col
 
 # Reduce logs
 spark.sparkContext.setLogLevel("ERROR")
@@ -23,7 +23,7 @@ spark = SparkSession.builder \
     .getOrCreate()
 
 df = spark.read.csv(
-    r"C:\Users\Adeeba\Documents\Mubashera\PS\test_orders2.csv",
+    r"C:\Users\Adeeba\Documents\Mubashera\PS\data_end_p\data\test_orders2.csv",
     header=True,
     inferSchema=True,
     sep=","
@@ -40,6 +40,7 @@ df.groupBy("category").sum("amount").show(5)
 
 
 df.select("category", "amount").show(5)
+df.withColumn("Amount_with_tax", col("amount") * 1.1).show(5)
 df = df.filter(df["amount"] > 100)
 df.show(5)
 
